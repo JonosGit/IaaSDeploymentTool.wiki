@@ -1,6 +1,7 @@
 Welcome to the IaaSDeploymentTool wiki!
 
 Script Functional Summary
+
 Automated creation of Resource Groups if they do not exist
 Creation of Storage configuration required for deployment
 Automated deployment of Resource Group > VNET > SubNet configuration.
@@ -11,6 +12,7 @@ Automated Post Installation Deployment of Azure Extensions
 	Azure Diagnostic Extension
 	VMAgent Extension
 	Symantec AV Extension
+
 Script Configuration Overview
 Core Parameters
  $vmMarketImage = "w2k16",
