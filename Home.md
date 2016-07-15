@@ -27,19 +27,6 @@ Core Parameters
  $StorageType = "Standard_GRS",
  $InterfaceName1 = $VMName + "nic1",
  $InterfaceName2 = $VMName + "nic2",	The image type to deploy
-Create or Update an existing VNET
-The Name of the VM to Deploy
-The Name of the Resource Group to deploy the VM in.
-The Size to use when provisioning the new VM.
-The name of the local administrator account to create.
-The password to use for the local administrator.
-The regional location to deploy to in Azure
-The Subscription ID to reference when logging in.
-The Tenant ID to reference when logging in.
-Name of Storage account created for deployment.
-Type of Storage to use for the deployment.
-Name of the Primary NIC
-Name of the Secondary
 Network Parameters
  $vNetResourceGroupName = "AIP",
  $VNetName = "AIPNET",
@@ -48,12 +35,6 @@ Network Parameters
  $NoPublicIP = "False"
  $NSGName = "AIPNS",
  $NSGEnabled = "False",	The Resource Group the VNET exists in or should be created in.
-The new or existing VNET to use for the deployment
-The Subnet ID to deploy the NIC1 interface onto
-The Subnet ID to deploy the NIC2 interface onto
-Disables Public IP Creation
-The name of the new or existing NSG to use for the deployment.
-Deploy or update an existing NSG
 
 Script Component Information
 Logging into Azure
@@ -70,7 +51,8 @@ catch {
 Finally { }
 Creating the VM Resource Group	New-AzureRmResourceGroup -Name $ResourceGroupName -Location $Location -force | ft ResourceGroupName
 
-Creating the VNET Resource Group	New-AzureRmResourceGroup -Name $vNetResourceGroupName -Location $Location -force | ft ResourceGroupName
+Creating the VNET Resource Group	
+New-AzureRmResourceGroup -Name $vNetResourceGroupName -Location $Location -force | ft ResourceGroupName
 Creating the VNET	$subnet1 = New-AzureRmVirtualNetworkSubnetConfig -AddressPrefix 10.51.0.0/24 -Name perimeter
 $subnet2 = New-AzureRmVirtualNetworkSubnetConfig -AddressPrefix 10.51.1.0/24 -Name web
 $subnet3 = New-AzureRmVirtualNetworkSubnetConfig -AddressPrefix 10.51.2.0/24 -Name intake
