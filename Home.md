@@ -2,16 +2,11 @@ Welcome to the IaaSDeploymentTool wiki!
 
 Script Functional Summary
 
-Automated creation of Resource Groups if they do not exist
-Creation of Storage configuration required for deployment
-Automated deployment of Resource Group > VNET > SubNet configuration.
-Automated deployment of Network Security Group
-Dual NIC/Single NIC configuration 
-Automated Post Installation Deployment of Azure Extensions
-	CustomScript Extension
-	Azure Diagnostic Extension
-	VMAgent Extension
-	Symantec AV Extension
+* Automated creation of Resource Groups if they do not exist
+* Creation of Storage configuration required for deployment
+* Automated deployment of Resource Group > VNET > SubNet configuration.
+* Automated deployment of Network Security Group
+* Dual NIC/Single NIC configuration 
 
 Script Configuration Overview
 Core Parameters
