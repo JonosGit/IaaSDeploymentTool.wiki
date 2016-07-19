@@ -111,7 +111,7 @@ To select a specific Image Type for deployment,
 
 To deploy a VM Extension, 
 
-- AzExtConfig <Extension Type>
+-AzExtConfig <Extension Type>
 
 ExtVMAccess – Adds Azure Access Extension – Added by default during VM creation
 
@@ -128,3 +128,4 @@ ExtAzureChef – Adds Azure Chef Extension (Requires Chef Certificate and Settin
 WinBootChef – Calls Knife command to install Chef Agent on Server
 
 LinuxBootChef – Calls Knife command to install Chef Agent on Server
+
