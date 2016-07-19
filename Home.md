@@ -19,18 +19,28 @@ To create or update a VNET,
 
 To specify the name of the VNET, 
 -VNetName = “VNET”
+
 To Specify a new resource group, or update an existing one for the VNET that has been defined 
 -vNetResourceGroupName = “RGVNET”
+
 To deploy a Network Security Group
 -NSGEnabled True
+
 ** -NSGName is required when using this option.
+
 To deploy or update an Availability Set,
 -AvailabilitySet <True>
+
 ** Specify Availability Set Name when using this setting.
+
 Note: Availability sets are deployed with 3 fault domains, by default.
+
 To specify the destination subnet,
+
 -depsub1 <Subnet ID>
+
 -depsub2 <Subnet ID>
+
 0 – 10.120.0.0/24
 1 - 10.120.1.0/24
 2 - 10.120.2.0/24
