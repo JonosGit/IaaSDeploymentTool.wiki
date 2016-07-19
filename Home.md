@@ -6,132 +6,72 @@ Script Functional Summary
 * Creation of Storage configuration required for deployment
 * Automated deployment of Resource Group > VNET > SubNet configuration.
 * Automated deployment of Network Security Group
-* Dual NIC/Single NIC configuration 
+* Dual NIC/Single NIC configuration
 
-Script Configuration Overview
-Core Parameters
- $vmMarketImage = "w2k16",
- $NewVnet = "False",
- $VMName =  “serv0001”,
- $ResourceGroupName = "AIP",
- $VMSize = "Standard_A3",
- $locadmin = 'localadmin'
- $locpassword = 'PassW0rd!@1',
- $Location = "WestUs",
- $SubscriptionID = '',
- $TenantID = '',
- $StorageName = $VMName + "str",
- $StorageType = "Standard_GRS",
- $InterfaceName1 = $VMName + "nic1",
- $InterfaceName2 = $VMName + "nic2",	The image type to deploy
-Network Parameters
- $vNetResourceGroupName = "AIP",
- $VNetName = "AIPNET",
- $DepSub1 = 5,
- $DepSub2 = 2,
- $NoPublicIP = "False"
- $NSGName = "AIPNS",
- $NSGEnabled = "False",	The Resource Group the VNET exists in or should be created in.
+To create a new VM,
+-VMName = “NewVM”
+To Specify a new resource group, or update an existing one for the VM that has been defined 
+-ResourceGroupName = “RG”
+To create or update a VNET,
+-NewVnet = “True”
+To specify the name of the VNET, 
+-VNetName = “VNET”
+To Specify a new resource group, or update an existing one for the VNET that has been defined 
+-vNetResourceGroupName = “RGVNET”
+To deploy a Network Security Group
+-NSGEnabled True
+** -NSGName is required when using this option.
+To deploy or update an Availability Set,
+-AvailabilitySet <True>
+** Specify Availability Set Name when using this setting.
+Note: Availability sets are deployed with 3 fault domains, by default.
+To specify the destination subnet,
+-depsub1 <Subnet ID>
+-depsub2 <Subnet ID>
+	0 – 10.120.0.0/24
+	1 - 10.120.1.0/24
+	2 - 10.120.2.0/24
+3 - 10.120.3.0/24
+4 - 10.120.4.0/24
+5 - 10.120.5.0/24
+6 - 10.120.6.0/24
+7 - 10.120.7.0/24
 
-Script Component Information
-Logging into Azure
-	Add-AzureRmAccount -TenantId $TenantID -SubscriptionId $SubscriptionID
- 
-try {
-Get-AzureRmResourceGroup -Location $Location -ErrorAction Stop
-}
-catch {
-    Write-Host -foregroundcolor Yellow `
-    "User has not authenticated, use Add-AzureRmAccount or $($_.Exception.Message)"; `
-    continue 
-}
-Finally { }
-Creating the VM Resource Group	New-AzureRmResourceGroup -Name $ResourceGroupName -Location $Location -force | ft ResourceGroupName
+	Note: -depsub2 is only used on servers with two NICS, PFSense, Free BSD and Checkpoint. It configures the secondary network subnet.
 
-Creating the VNET Resource Group	
-New-AzureRmResourceGroup -Name $vNetResourceGroupName -Location $Location -force | ft ResourceGroupName
-Creating the VNET	$subnet1 = New-AzureRmVirtualNetworkSubnetConfig -AddressPrefix 10.51.0.0/24 -Name perimeter
-$subnet2 = New-AzureRmVirtualNetworkSubnetConfig -AddressPrefix 10.51.1.0/24 -Name web
-$subnet3 = New-AzureRmVirtualNetworkSubnetConfig -AddressPrefix 10.51.2.0/24 -Name intake
-$subnet4 = New-AzureRmVirtualNetworkSubnetConfig -AddressPrefix 10.51.3.0/24 -Name data
-$subnet5 = New-AzureRmVirtualNetworkSubnetConfig -AddressPrefix 10.51.4.0/24 -Name monitoring
-$subnet6 = New-AzureRmVirtualNetworkSubnetConfig -AddressPrefix 10.51.5.0/24 -Name analytics
-$subnet7 = New-AzureRmVirtualNetworkSubnetConfig -AddressPrefix 10.51.6.0/24 -Name backup
-$subnet8 = New-AzureRmVirtualNetworkSubnetConfig -AddressPrefix 10.51.7.0/24 -Name management
-New-AzureRmVirtualNetwork -Location WestUS -Name $VNetName -ResourceGroupName $vNetResourceGroupName -AddressPrefix '10.51.0.0/21' -Subnet $subnet1,$subnet2,$subnet3,$subnet4,$subnet5,$subnet6,$subnet7,$subnet8 -Force;
-Get-AzureRmVirtualNetwork -Name $VNetName -ResourceGroupName $vNetResourceGroupName | Get-AzureRmVirtualNetworkSubnetConfig | ft "Name"
+To use Network Configuration Switch, 
+-ConfigIps  <Configuration>
+UsePublicPvtIP – Deploys the server with a Public IP and the private IP specified by the user.
+	** -PvtIPNic1 is required when using this option.
+** Note the subnet in use for the Network Interfaces private ip address and ensure it is in the correct subnet. The subnet can be defined by passing -depsub1.
+DynPvtNoPublic - Deploys the server without Public IP using automatically generated private IP.
+Managed – Deploys the default configuration of a Public IP and automatically generated private IP.
+NoPublicStatPvtIP – Deploys the server without a Public IP using the private IP specified by the user.
+	** -PvtIPNic1 is required when using this option.
+** Note the subnet in use for the Network Interfaces private ip address and ensure it is in the correct subnet. The subnet can be defined by passing -depsub1.
+To select a specific Image Type for deployment, 
+-VMMarketImage <Image ShortName>
+	Redhat 6.7 – Red67
+	Redhat7.2 – Red72
+	Windows 2012 R2 – w2k12
+	PFSense 2.5 – pfsense
+	Free BSD – free
+	Suse – suse
+	CentOs 7.2 – cent
+	Ubuntu 14.04 – ubun
+	SQL Server 2016 (on Windows 2012 host) – sql
+	MySql – mysql
+	CheckPoint – check
+	Windows 2008 R2 – w2k8
+	Windows 2016 – w2k16
 
-Creating the NSG	Write-Host "Network Security Group Preparation in Process"
-$httprule = New-AzureRmNetworkSecurityRuleConfig -Name "FrontEnd_HTTP" -Description "HTTP Exception for Web frontends" -Protocol Tcp -SourcePortRange "80" -DestinationPortRange "80" -SourceAddressPrefix "*" -DestinationAddressPrefix "10.51.0.0/21" -Access Allow -Direction Inbound -Priority 200
-$httpsrule = New-AzureRmNetworkSecurityRuleConfig -Name "FrontEnd_HTTPS" -Description "HTTPS Exception for Web frontends" -Protocol Tcp -SourcePortRange "443" -DestinationPortRange "443" -SourceAddressPrefix "*" -DestinationAddressPrefix "10.51.0.0/21" -Access Allow -Direction Inbound -Priority 201
-$sshrule = New-AzureRmNetworkSecurityRuleConfig -Name "FrontEnd_SSH" -Description "SSH Exception for Web frontends" -Protocol Tcp -SourcePortRange "22" -DestinationPortRange "22" -SourceAddressPrefix "*" -DestinationAddressPrefix "10.51.0.0/21" -Access Allow -Direction Inbound ` -Priority 203
-$nsg = New-AzureRmNetworkSecurityGroup -ResourceGroupName $vNetResourceGroupName -Location "West US" -Name $NSGName -SecurityRules $httprule,$httpsrule, $sshrule
-Get-AzureRmNetworkSecurityGroup -Name $NSGName -ResourceGroupName $vNetResourceGroupName
-Creating the Storage Account	$StorageAccount = New-AzureRmStorageAccount -ResourceGroupName $ResourceGroupName -Name $StorageName.ToLower() -Type $StorageType -Location $Location
-Get-AzureRmStorageAccount -Name $StorageName -ResourceGroupName $ResourceGroupName | ft "StorageAccountName"
-
-Determine Market Place Image to use	switch -Wildcard ($vmMarketImage)
-	{
-		"*pf*" {
-Write-Host "PfSense VM Image Preparation in Process"
-If ($NoPublicIP -eq "False")
-{
-$PIp = New-AzureRmPublicIpAddress -Name $InterfaceName1 -ResourceGroupName $ResourceGroupName -Location $Location -AllocationMethod "Dynamic"
-$VNet = Get-AzureRMVirtualNetwork -Name $VNetName -ResourceGroupName $vNetResourceGroupName | Set-AzureRmVirtualNetwork
-$Interface1 = New-AzureRmNetworkInterface -Name $InterfaceName1 -ResourceGroupName $ResourceGroupName -Location $Location -SubnetId $VNet.Subnets[$DepSub1].Id -PublicIpAddressId $PIp.Id
-$Interface2 = New-AzureRmNetworkInterface -Name $InterfaceName2 -ResourceGroupName $ResourceGroupName -Location $Location -SubnetId $VNet.Subnets[$DepSub2].Id
-} else
-{
-Write-Host "Skipping Public IP creation..."
-$VNet = Get-AzureRMVirtualNetwork -Name $VNetName -ResourceGroupName $vNetResourceGroupName | Set-AzureRmVirtualNetwork
-$Interface1 = New-AzureRmNetworkInterface -Name $InterfaceName1 -ResourceGroupName $ResourceGroupName -Location $Location -SubnetId $VNet.Subnets[$DepSub1].Id
-$Interface2 = New-AzureRmNetworkInterface -Name $InterfaceName2 -ResourceGroupName $ResourceGroupName -Location $Location -SubnetId $VNet.Subnets[$DepSub2].Id
-}
-$VirtualMachine = New-AzureRmVMConfig -VMName $VMName -VMSize $VMSize
-$VirtualMachine = Set-AzureRmVMPlan -VM $VirtualMachine -Name pfsense-router-fw-vpn-225 -Publisher netgate -Product netgate-pfsense-appliance
-$VirtualMachine = Set-AzureRmVMOperatingSystem -VM $VirtualMachine -linux -ComputerName $VMName -Credential $Credential1
-$VirtualMachine = Set-AzureRmVMSourceImage -VM $VirtualMachine -PublisherName netgate -Offer netgate-pfsense-appliance -Skus pfsense-router-fw-vpn-225 -Version "latest"
-$VirtualMachine = Add-AzureRmVMNetworkInterface -VM $VirtualMachine -Id $Interface1.Id -Primary
-$VirtualMachine = Add-AzureRmVMNetworkInterface -VM $VirtualMachine -Id $Interface2.Id
-$OSDiskName = $VMName + "OSDisk"
-$OSDiskUri = $StorageAccount.PrimaryEndpoints.Blob.ToString() + "vhds/" + $OSDiskName + ".vhd"
-$VirtualMachine = Set-AzureRmVMOSDisk -VM $VirtualMachine -Name $OSDiskName -VhdUri $OSDiskUri -CreateOption "FromImage" -Caching $osDiskCaching
-}
-Create VM	try {
-Write-Host "Starting Azure VM Creation"
-New-AzureRmVM -ResourceGroupName $ResourceGroupName -Location $Location -VM $VirtualMachine | ft "StatusCode"
-}
-catch {
-    Write-Host -foregroundcolor Yellow `
-    "$($_.Exception.Message)"; `
-    continue 
-}
-Finally {}
-Add Extensions	If($ExtVMAccess -eq "True")
-{
-Write-Host "VM Access Agent VM Image Preparation in Process"
-Set-AzureRmVMExtension -ResourceGroupName $ResourceGroupName -VMName $VMName -Name "VMAccess" -ExtensionType "VMAccessAgent" -Publisher "Microsoft.Compute" -typeHandlerVersion "2.0" -Location Westus -Verbose
-Set-AzureRmVMAccessExtension -ResourceGroupName $ResourceGroupName -VMName $VMName -Name "VMAccess" -Location Westus -Verbose
-Get-AzureRmVMExtension -ResourceGroupName $ResourceGroupName -VMName $VMName -Name "VMAccess"
-}
-If($ExtMSAV -eq "True")
-{
-Write-Host "MSAV Agent VM Image Preparation in Process"
-Set-AzureRmVMExtension  -ResourceGroupName $ResourceGroupName -VMName $VMName -Name "MSAVExtension" -ExtensionType "IaaSAntimalware" -Publisher "Microsoft.Azure.Security" -typeHandlerVersion 1.4 -Location $Location
-Set-AzureRmVMAccessExtension -ResourceGroupName $ResourceGroupName -VMName $VMName -Name "MSAVExtension" -Location Westus
-Get-AzureRmVMExtension -ResourceGroupName $ResourceGroupName -VMName $VMName -Name "MSAVExtension" -Status
-}
-If($ExtCustScript -eq "True")
-{
-Write-Host "Updating server with custom script"
-Set-AzureRmVMCustomScriptExtension -Name "CustScript" -ResourceGroupName $ResourceGroupName -Run "CustScript.ps1" -VMName $VMName -FileUri $StorageName -Location $Location -TypeHandlerVersion "1.1"
-Get-AzureRmVMCustomScriptExtension -ResourceGroupName $ResourceGroupName -Name "CustScript"
-}
-If($ExtAzureDiag -eq "True")
-{
-Write-Host "Adding Azure Enhanced Diagnostics"
-Set-AzureRmVMAEMExtension -ResourceGroupName $ResourceGroupName -VMName $VMName -WADStorageAccountName $StorageName
-Get-AzureRmVMAEMExtension -ResourceGroupName $ResourceGroupName -VMName $VMName
-}
-
-
+To deploy a VM Extension, 
+- AzExtConfig <Extension Type>
+ExtVMAccess – Adds Azure Access Extension – Added by default during VM creation
+ExtMSAV – Adds Azure Antivirus Extension
+ExtCustScript – Adds Custom Script for Execution (Requires Table Storage Configuration first)
+ExtAzureDiag – Adds Azure Diagnostics Extension
+ExtAzureAddDom – Adds Azure Domain Join Extension
+ExtAzureChef – Adds Azure Chef Extension (Requires Chef Certificate and Settings info first)
+WinBootChef – Calls Knife command to install Chef Agent on Server
+LinuxBootChef – Calls Knife command to install Chef Agent on Server
