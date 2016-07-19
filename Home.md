@@ -28,9 +28,9 @@ Note: Availability sets are deployed with 3 fault domains, by default.
 To specify the destination subnet,
 -depsub1 <Subnet ID>
 -depsub2 <Subnet ID>
-	0 – 10.120.0.0/24
-	1 - 10.120.1.0/24
-	2 - 10.120.2.0/24
+0 – 10.120.0.0/24
+1 - 10.120.1.0/24
+2 - 10.120.2.0/24
 3 - 10.120.3.0/24
 4 - 10.120.4.0/24
 5 - 10.120.5.0/24
