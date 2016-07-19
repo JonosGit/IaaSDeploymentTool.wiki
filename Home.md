@@ -10,10 +10,13 @@ Script Functional Summary
 
 To create a new VM,
 -VMName = “NewVM”
+
 To Specify a new resource group, or update an existing one for the VM that has been defined 
 -ResourceGroupName = “RG”
+
 To create or update a VNET,
 -NewVnet = “True”
+
 To specify the name of the VNET, 
 -VNetName = “VNET”
 To Specify a new resource group, or update an existing one for the VNET that has been defined 
