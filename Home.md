@@ -20,5 +20,5 @@ IaaSDeploymentTool - Powershell Provisioning Automation Script - Currently Rev 2
 * Automated deployment of Resource Group > VNET > SubNet configuration.
 * Automated deployment of Network Security Group
 * Dual NIC/Single NIC configuration
-* 15 Market Images including RedHat, Windows 2012 R2, Ubuntu, Pfsense and more
+* 24 Market Images including RedHat, Windows 2012 R2, Ubuntu, Pfsense and more
 * Accepts CSV for batch operations
