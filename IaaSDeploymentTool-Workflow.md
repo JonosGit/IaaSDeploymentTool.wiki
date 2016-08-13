@@ -1,0 +1,1 @@
+![](https://github.com/JonosGit/IaaSDeploymentTool/blob/master/AzureAutomationTool.jpg)
