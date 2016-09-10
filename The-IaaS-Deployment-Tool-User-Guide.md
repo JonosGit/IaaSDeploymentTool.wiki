@@ -18,12 +18,15 @@ Options that are available for Network Configuration using -ConfigIps
 
 PvtSingleStat & PvtDualStat – Deploys the server with a Public IP and the private IP(s) specified by the user. 
 SubnetID and NicIp  are required parameters in this scenario.
+
 -sub1 ‘5’ -ConfigIPs ‘PvtSingleStat’ -nic1 10.120.4.169 
 
 NoPubSingle & NoPubDual - Deploys the server without Public IP using automatically generated private IP(s).
 SubnetIDs  are required parameters in this scenario.
+
 -sub1 ‘4’ -sub2 ‘5’ -ConfigIPs ‘NoPubDual’
 
 Single & Dual – Deploys the default configuration of a Public IP and automatically generated private IP(s).
  SubnetIDs  are suggested parameters in this scenario.
+
 -sub1 ‘6’ -sub2 ‘7’ -configip ‘dual’
