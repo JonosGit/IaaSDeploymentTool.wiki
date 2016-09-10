@@ -57,3 +57,17 @@ Optional Commands to pass at runtime
 -AzExtConfig diag
 
 Note that some extensions require additional information to passed in order to complete successfully.
+
+Examples Index
+Firewall/Proxy Images – Dual Homed
+.\azdeploy.ps1 -VM pfsense -Image pfsense -Rg ResGrp -vnetrg ResGrp -vnet vnet -sub1 2 -sub2 3 -ConfigIPs StatPvtNoPubDual -Nic1 10.120.1.9 -Nic2 10.120.2.7
+
+.\azdeploy.ps1 -vm check01 -image check -rg ResGrp -vnetrg ResGrp -vnet vnet -sub1 6 -sub2 7 -configip dual -avset $true
+
+.\azdeploy.ps1 -VM barr001 -Image barrahourngfw -Rg ResGrp -vnetrg ResGrp -vnet vnet -sub1 2 -sub2 3 -ConfigIPs StatPvtNoPubDual -Nic1 10.120.1.11 -Nic2 10.120.2.11
+
+.\azdeploy.ps1 -VM barr002 -Image barrahourspam -Rg ResGrp -vnetrg ResGrp -vnet vnet -sub1 2 -sub2 3 -ConfigIPs StatPvtNoPubDual -Nic1 10.120.1.12 -Nic2 10.120.2.12
+
+.\azdeploy.ps1 -VM f5app01 -Image f5appfire -Rg ResGrp -vnetrg ResGrp -vnet vnet -sub1 2 -sub2 3 -ConfigIPs StatPvtNoPubDual -Nic1 10.120.1.13 -Nic2 10.120.2.13
+
+.\azdeploy.ps1 -VM f5lb01 -Image f5bigip -Rg ResGrp -vnetrg ResGrp -vnet vnet -sub1 2 -sub2 3 -ConfigIPs StatPvtNoPubDual -Nic1 10.120.1.16 -Nic2 10.120.2.16
