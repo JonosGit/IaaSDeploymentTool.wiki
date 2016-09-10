@@ -59,7 +59,9 @@ Optional Commands to pass at runtime
 Note that some extensions require additional information to passed in order to complete successfully.
 
 Examples Index
+
 Firewall/Proxy Images – Dual Homed
+
 .\azdeploy.ps1 -VM pfsense -Image pfsense -Rg ResGrp -vnetrg ResGrp -vnet vnet -sub1 2 -sub2 3 -ConfigIPs StatPvtNoPubDual -Nic1 10.120.1.9 -Nic2 10.120.2.7
 
 .\azdeploy.ps1 -vm check01 -image check -rg ResGrp -vnetrg ResGrp -vnet vnet -sub1 6 -sub2 7 -configip dual -avset $true
