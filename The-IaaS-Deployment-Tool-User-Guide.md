@@ -34,3 +34,26 @@ Single & Dual – Deploys the default configuration of a Public IP and automatic
 StatPvtNoPubDual & StatPvtNoPubSingle – Deploys the server without a Public IP using the private IP(s) specified by the user. SubnetID and NicIp  are required parameters in this scenario.
 
 -sub1 2 -sub2 3 -ConfigIPs StatPvtNoPubDual -Nic1 10.120.1.9 -Nic2 10.120.2.7
+
+Optional Commands to pass at runtime
+
+-AddVnet $True/$False – Creates a new VNET with the VNETName specified.
+
+-AddVNet $True -VNETName ‘vnet’
+
+-NSGEnabled $True/$False – Creates an NSG if one does not exist, updates existing NSG, adds new VM interfaces to existing NSG
+
+-NSGEnabled $True -NSGName ‘NSG’ 
+
+-AddAvailabilitySet $True/$False – Creates a new availability set with an auto generated name if -AvailabilitySetName is not passed. Updates an existing availability set if one already exists and the -AvailabilitySetName is passed.
+-AddAvailabilitySet $True -AvailabilitySetName ‘myavailabilityset’
+
+-AddFQDN $True/$False – Creates a fully qualified domain name for the Public IP Address of the new VM based on the -DNLabel. For example:
+
+-sub1 4 -ConfigIPs Single -AddFQDN $True -fqdn myssda1
+
+-AzExtConfig ‘ExtensionName’ – Deploys the Azure Extension Specified after the VM has been deployed. Can be used to deploy custom scripts, chef agent, puppet agents, azure diagnostics, OMS agent and DSC.
+
+-AzExtConfig diag
+
+Note that some extensions require additional information to passed in order to complete successfully.
