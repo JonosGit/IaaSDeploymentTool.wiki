@@ -30,3 +30,7 @@ Single & Dual – Deploys the default configuration of a Public IP and automatic
  SubnetIDs  are suggested parameters in this scenario.
 
 -sub1 ‘6’ -sub2 ‘7’ -configip ‘dual’
+
+StatPvtNoPubDual & StatPvtNoPubSingle – Deploys the server without a Public IP using the private IP(s) specified by the user. SubnetID and NicIp  are required parameters in this scenario.
+
+-sub1 2 -sub2 3 -ConfigIPs StatPvtNoPubDual -Nic1 10.120.1.9 -Nic2 10.120.2.7
